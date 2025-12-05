@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .registration-container {
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      width: 340px;
+    }
+    .registration-container h1 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 22px;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px 0;
+      font-size: 15px;
+      border: none;
+      border-radius: 4px;
+      background-color: #28a745;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1f7f34;
+    }
+    .back-link {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .back-link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+    .error-message {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #d32f2f;
+      min-height: 14px;
+    }
+    .has-error input {
+      border-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <div class="registration-container">
+    <h1>Register</h1>
+    <form id="registration-form" novalidate>
+      <div class="form-group" id="group-username">
+        <label for="reg-username">Username</label>
+        <input type="text" id="reg-username" name="reg-username" required />
+        <div class="error-message" id="error-username"></div>
+      </div>
+      <div class="form-group" id="group-email">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="reg-email" required />
+        <div class="error-message" id="error-email"></div>
+      </div>
+      <div class="form-group" id="group-password">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" name="reg-password" required />
+        <div class="error-message" id="error-password"></div>
+      </div>
+      <div class="form-group" id="group-confirm-password">
+        <label for="reg-confirm-password">Confirm Password</label>
+        <input type="password" id="reg-confirm-password" name="reg-confirm-password" required />
+        <div class="error-message" id="error-confirm-password"></div>
+      </div>
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div class="back-link">
+      <span>Already have an account? </span>
+      <a href="footballpage.html">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('registration-form');
+      if (!form) return;
+
+      form.addEventListener('submit', function (event) {
+        var isValid = true;
+
+        function setError(groupId, errorId, message) {
+          var group = document.getElementById(groupId);
+          var error = document.getElementById(errorId);
+          if (group) {
+            if (message) {
+              group.classList.add('has-error');
+            } else {
+              group.classList.remove('has-error');
+            }
+          }
+          if (error) {
+            error.textContent = message || '';
+          }
+          if (message) {
+            isValid = false;
+          }
+        }
+
+        var username = document.getElementById('reg-username').value.trim();
+        var email = document.getElementById('reg-email').value.trim();
+        var password = document.getElementById('reg-password').value;
+        var confirmPassword = document.getElementById('reg-confirm-password').value;
+
+        if (!username) {
+          setError('group-username', 'error-username', 'Username is required.');
+        } else if (username.length < 3) {
+          setError('group-username', 'error-username', 'Username must be at least 3 characters.');
+        } else {
+          setError('group-username', 'error-username', '');
+        }
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+          setError('group-email', 'error-email', 'Email is required.');
+        } else if (!emailPattern.test(email)) {
+          setError('group-email', 'error-email', 'Please enter a valid email address.');
+        } else {
+          setError('group-email', 'error-email', '');
+        }
+
+        if (!password) {
+          setError('group-password', 'error-password', 'Password is required.');
+        } else if (password.length < 6) {
+          setError('group-password', 'error-password', 'Password must be at least 6 characters.');
+        } else {
+          setError('group-password', 'error-password', '');
+        }
+
+        if (!confirmPassword) {
+          setError('group-confirm-password', 'error-confirm-password', 'Please confirm your password.');
+        } else if (password && confirmPassword !== password) {
+          setError('group-confirm-password', 'error-confirm-password', 'Passwords do not match.');
+        } else {
+          setError('group-confirm-password', 'error-confirm-password', '');
+        }
+
+        if (!isValid) {
+          event.preventDefault();
+        }
+
+        if (isValid) {
+          // mark user as registered in localStorage and send them to login page
+          try {
+            localStorage.setItem('isRegistered', 'true');
+          } catch (e) {}
+          event.preventDefault();
+          window.location.href = 'footballpage.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

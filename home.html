@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Football Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #004e92, #000428);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo {
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: #d0e6ff;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #28a745;
+      color: #ffffff;
+    }
+
+    .nav-select {
+      background: transparent;
+      border: none;
+      color: #d0e6ff;
+      font-size: 14px;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .nav-select:focus {
+      outline: none;
+      border-bottom-color: #28a745;
+      color: #ffffff;
+    }
+    .nav-select option {
+      color: #004e92;
+    }
+
+    .profile-menu {
+      position: relative;
+      font-size: 13px;
+    }
+    .profile-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .profile-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #28a745, #7bed9f);
+      display: inline-block;
+    }
+    .profile-caret {
+      font-size: 10px;
+    }
+    .profile-dropdown {
+      position: absolute;
+      right: 0;
+      top: 115%;
+      min-width: 140px;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      padding: 4px 0;
+      display: none;
+      z-index: 20;
+    }
+    .profile-dropdown button {
+      width: 100%;
+      padding: 7px 12px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-size: 13px;
+      color: #e3edff;
+      cursor: pointer;
+    }
+    .profile-dropdown button:hover {
+      background: rgba(40, 167, 69, 0.15);
+    }
+    .profile-menu.open .profile-dropdown {
+      display: block;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 40px;
+    }
+
+    .home-container {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 24px 28px 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      max-width: 720px;
+      width: 100%;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 26px;
+    }
+    .tagline {
+      font-size: 14px;
+      color: #d0e6ff;
+      margin-bottom: 16px;
+    }
+
+    section {
+      margin-top: 18px;
+      padding-top: 6px;
+    }
+    section h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    section p {
+      font-size: 14px;
+      color: #e3edff;
+      line-height: 1.5;
+    }
+
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .btn-primary {
+      background-color: #28a745;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #1f7f34;
+    }
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #004e92;
+    }
+    .btn-secondary:hover {
+      background-color: #dfe9ff;
+    }
+
+    .match-time {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #e3edff;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 20px;
+      font-size: 12px;
+      color: #d0e6ff;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer-section strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-bar">
+      <div class="nav-logo">Football Portal</div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+        </nav>
+        <select class="nav-select" id="match-location">
+          <option value="">View Match</option>
+          <option value="changlimathang">Changlimathang</option>
+          <option value="babesa">Babesa</option>
+          <option value="babena">Babena</option>
+          <option value="changjiji">Changjiji</option>
+          <option value="rtc">RTC</option>
+        </select>
+        <div class="profile-menu" id="profile-menu">
+          <button class="profile-button" type="button" id="profile-button">
+            <span class="profile-avatar"></span>
+            <span>Profile</span>
+            <span class="profile-caret">▼</span>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <button type="button" onclick="editProfile()">Edit profile</button>
+            <button type="button" onclick="handleLogout()">Log out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="home-container" id="home">
+      <h1>Welcome to the Football Home Page</h1>
+      <p class="tagline">You are successfully logged in. Explore your football world from here.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-section">
+        <strong>Contact</strong>
+        <div>Email: football@gmai.com</div>
+        <div>Location: Thimphu, Bhutan</div>
+      </div>
+      <div class="footer-section">
+        <strong>Support</strong>
+        <div>For help, reach out any time using the email above.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleLogout() {
+      // Optional: keep registration status but "log out" the session
+      window.location.href = 'footballpage.html';
+    }
+
+    function editProfile() {
+      alert('Profile edit feature can be implemented here.');
+    }
+
+    (function () {
+      var menu = document.getElementById('profile-menu');
+      var button = document.getElementById('profile-button');
+      if (!menu || !button) return;
+
+      button.addEventListener('click', function (e) {
+        e.stopPropagation();
+        menu.classList.toggle('open');
+      });
+
+      document.addEventListener('click', function () {
+        menu.classList.remove('open');
+      });
+    })();
+
+    (function () {
+      var select = document.getElementById('match-location');
+      var output = document.getElementById('match-time');
+      if (!select || !output) return;
+
+      var times = {
+        changlimathang: 'Changlimathang: Match starts at 3:00 PM',
+        babesa: 'Babesa: Match starts at 4:30 PM',
+        babena: 'Babena: Match starts at 2:15 PM',
+        changjiji: 'Changjiji: Match starts at 5:00 PM',
+        rtc: 'RTC: Match starts at 6:00 PM'
+      };
+
+      select.addEventListener('change', function () {
+        var value = select.value;
+        if (!value) {
+          output.textContent = '';
+        } else {
+          output.textContent = times[value] || '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
