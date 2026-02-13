@@ -17,14 +17,17 @@
             font-family: 'Arial', sans-serif;
             text-align: center;
             padding: 10px;
-            min-height: 100vh;
+            min-height: 100svh;
             overflow-x: hidden;
             margin: 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         
         .container {
             max-width: 900px;
-            margin: 0 auto;
             background: rgba(0,0,0,0.4);
             padding: 20px;
             border-radius: 25px;
@@ -33,14 +36,57 @@
             animation: fadeIn 2s ease-in;
             width: 95%;
             max-width: 95vw;
+            max-height: calc(100svh - 20px);
+            overflow-y: auto;
         }
         
         @media (max-width: 768px) {
             .container {
                 padding: 15px;
-                margin: 10px;
                 width: 95%;
                 max-width: 95vw;
+                max-height: calc(100svh - 20px);
+                overflow-y: auto;
+            }
+            
+            .valentine-experience {
+                position: static;
+                top: auto;
+                left: auto;
+                transform: none;
+                width: 100%;
+                max-width: 100%;
+                background: transparent;
+                display: none;
+                min-height: 0;
+                padding: 0;
+                box-sizing: border-box;
+                overflow: visible;
+            }
+            
+            .controls {
+                flex-direction: column !important;
+                gap: 10px !important;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                flex-shrink: 0;
+                margin: 5px 0;
+            }
+            
+            .btn-start, .btn-clear, .btn-checkout {
+                width: 90% !important;
+                max-width: 280px;
+                margin: 5px auto !important;
+                text-align: center;
+                flex-shrink: 0;
+            }
+            
+            #output {
+                width: 100% !important;
+                max-width: 95vw;
+                margin: 0 auto;
+                text-align: center;
             }
             
             .main-title {
@@ -81,9 +127,60 @@
         @media (max-width: 480px) {
             .container {
                 padding: 10px;
-                margin: 5px;
                 width: 98%;
                 max-width: 98vw;
+                max-height: calc(100svh - 20px);
+                overflow-y: auto;
+            }
+            
+            .valentine-experience {
+                position: static;
+                top: auto;
+                left: auto;
+                transform: none;
+                width: 100%;
+                max-width: 100%;
+                background: transparent;
+                display: none;
+                min-height: 0;
+                padding: 0;
+                box-sizing: border-box;
+                overflow: visible;
+            }
+            
+            .controls {
+                flex-direction: column !important;
+                gap: 8px !important;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                flex-shrink: 0;
+                margin: 3px 0;
+            }
+            
+            .btn-start, .btn-clear, .btn-checkout {
+                width: 95% !important;
+                max-width: 250px;
+                margin: 3px auto !important;
+                padding: 12px !important;
+                text-align: center;
+                font-size: 1em !important;
+                flex-shrink: 0;
+            }
+            
+            #output {
+                width: 100% !important;
+                max-width: 98vw;
+                margin: 0 auto;
+                text-align: center;
+                padding: 10px;
+            }
+            
+            #uploadSection {
+                width: 100% !important;
+                max-width: 98vw;
+                margin: 0 auto;
+                text-align: center;
             }
             
             .main-title {
@@ -230,6 +327,17 @@
         .valentine-experience {
             display: none;
             animation: fadeIn 2s ease-out;
+            position: static;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: 100%;
+            max-width: 100%;
+            background: transparent;
+            min-height: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: visible;
         }
         
         #output {
@@ -296,26 +404,122 @@
         }
         
         .controls {
-            margin: 20px 0;
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+            flex-shrink: 0;
         }
         
-        button {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-            border: none;
-            padding: 15px 30px;
+        .btn-start {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            color: #d63384;
+            border: 3px solid #ff6b9d;
+            padding: 18px 35px;
             font-size: 18px;
-            border-radius: 25px;
+            border-radius: 50px 50px 50px 5px;
             cursor: pointer;
-            margin: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
         
-        button:hover {
-            transform: translateY(-3px) scale(1.1);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        .btn-start::before {
+            content: '💕';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .btn-start:hover {
+            transform: translateY(-5px) rotate(2deg) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff9a9e 100%);
+            color: white;
+        }
+        
+        .btn-clear {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #5f27cd;
+            border: 3px solid #54a0ff;
+            padding: 18px 35px;
+            font-size: 18px;
+            border-radius: 25px 5px 25px 5px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(84, 160, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-clear::before {
+            content: '🔄';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            font-size: 18px;
+            animation: spin 4s linear infinite;
+        }
+        
+        .btn-clear:hover {
+            transform: translateY(-5px) rotate(-2deg) scale(1.05);
+            box-shadow: 0 12px 35px rgba(84, 160, 255, 0.6);
+            background: linear-gradient(135deg, #54a0ff 0%, #a8edea 100%);
+            color: white;
+        }
+        
+        .btn-checkout {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: 3px solid #f5576c;
+            padding: 18px 35px;
+            font-size: 18px;
+            border-radius: 5px 50px 5px 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-checkout::before {
+            content: '💝';
+            position: absolute;
+            bottom: -10px;
+            right: 10px;
+            font-size: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        .btn-checkout:hover {
+            transform: translateY(-5px) rotate(1deg) scale(1.05);
+            box-shadow: 0 12px 35px rgba(245, 87, 108, 0.6);
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            25% { transform: translateY(-8px); }
+            75% { transform: translateY(-4px); }
         }
         
         #output::-webkit-scrollbar {
@@ -359,23 +563,31 @@
         
         <div class="valentine-experience" id="valentineExperience">
             <div class="controls">
-                <input type="file" id="backgroundUpload" accept="image/*" style="margin: 10px 0; padding: 10px; border: 2px solid #ff9a9e; border-radius: 8px; width: 100%;">
-                <button onclick="startValentine()">🎉 Start Experience</button>
-                <button onclick="clearOutput()">🔄 Clear</button>
-                <button onclick="createFireworks()"> Check Out</button>
-                <button onclick="generateShareLink()">🔗 Share Link</button>
+                <button class="btn-start" onclick="startValentine()">🎉 Start Experience</button>
+                <button class="btn-clear" onclick="clearOutput()">🔄 Clear</button>
+                <button class="btn-checkout" onclick="createFireworks()"> 💝 Check Out</button>
             </div>
             
-            <div id="output" style="background-size: cover; background-position: center; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center;"></div>
+            <div id="uploadSection" style="display: none; margin: 20px 0;">
+                <div style="text-align: center; font-size: 1.1em; color: #feca57; margin: 15px 0; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                    📸 Upload picture which we capture together to view special message for you 💕
+                </div>
+                <input type="file" id="backgroundUpload" accept="image/*" style="margin: 10px 0; padding: 10px; border: 2px solid #ff9a9e; border-radius: 8px; width: 100%;">
+                <button class="btn-start" onclick="uploadAndStart()" style="margin-top: 10px;">📸 Upload & Start</button>
+            </div>
+            
+            <div id="output" style="background-size: cover; background-position: center; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 20px;"></div>
         </div>
     </div>
 
     <script>
         let excuseCount = 0;
         const excuses = [
-            "Are you sure? Think about all the love and happiness we could share! 💕",
-            "But... I planned so many surprises! Don't break my heart! 💔",
-            "One more chance? I promise it'll be the best Valentine ever! 🌹"
+            "Are you sure? Think about all the love and happiness we have shared! 💕",
+            "Are you serioulsy rejecting me. Please....don't break my heart! 💔",
+            "One more chance? I promise it'll be the best Valentine ever! 🌹",
+            "Please... I can't bear losing you! 💔😿",
+            "Now...You don't have a choice! Click one more time 🤪😝😝😝"
         ];
         
         function showChoice() {
@@ -387,17 +599,29 @@
         function chooseYes() {
             document.getElementById('choiceContainer').style.display = 'none';
             document.getElementById('excuseContainer').style.display = 'none';
-            document.getElementById('valentineExperience').style.display = 'block';
+            
+            // Show valentine-experience and override the display style
+            const valentineExp = document.getElementById('valentineExperience');
+            valentineExp.style.display = 'flex';
+            valentineExp.style.flexDirection = 'column';
+            valentineExp.style.alignItems = 'center';
+            valentineExp.style.justifyContent = 'center';
+            
+            // Make sure output is visible for buttons
+            const output = document.getElementById('output');
+            output.style.display = 'none';
+            
+            // Make sure buttons are visible
+            const buttons = document.querySelectorAll('.btn-start, .btn-clear, .btn-checkout');
+            buttons.forEach(button => {
+                button.style.display = 'inline-block';
+                button.style.visibility = 'visible';
+            });
             
             // Massive love explosion!
             for (let i = 0; i < 5; i++) {
                 setTimeout(() => createMassiveExplosion(), i * 200);
             }
-            
-            // Show success message
-            const output = document.getElementById('output');
-            output.innerHTML = '<div style="text-align: center; font-size: 2em; color: #48dbfb; margin: 30px 0;">💕 YES! YOU MADE MY DAY! 💕</div>';
-            output.innerHTML += '<div style="text-align: center; font-size: 1.5em; color: #feca57; margin: 20px 0;">Get ready for the most amazing Valentine experience ever! 🎉</div>';
         }
         
         function chooseNo() {
@@ -462,7 +686,7 @@
             log(message, isSpecial = false) {
                 if (isSpecial) {
                     const specialDiv = document.createElement('div');
-                    specialDiv.style.cssText = 'display: flex; justify-content: center; align-items: center; min-height: 400px; color: #ff0000; font-weight: 900; font-size: 1.2em; text-shadow: 3px 3px 6px rgba(0,0,0,0.9), -1px -1px 2px rgba(255,255,255,0.8); white-space: pre; font-family: monospace; line-height: 1.2; background: transparent; padding: 20px; border-radius: 10px; text-align: center;';
+                    specialDiv.style.cssText = 'display: flex; justify-content: center; align-items: center; min-height: 300px; color: #ff0000; font-weight: 900; font-size: 1.1em; text-shadow: 3px 3px 6px rgba(0,0,0,0.9), -1px -1px 2px rgba(255,255,255,0.8); white-space: pre; font-family: monospace; line-height: 1.2; background: transparent; padding: 20px; border-radius: 10px; text-align: center; margin: 0 auto; width: 100%; max-height: 400px; overflow-y: auto;';
                     specialDiv.textContent = message;
                     this.outputDiv.appendChild(specialDiv);
                 } else {
@@ -644,17 +868,47 @@
                 
                 this.log(specialMessage, true);
                 this.createRomanticExplosion();
+                if (typeof window.showValentineControls === 'function') {
+                    window.showValentineControls();
+                }
             }
         }
 
         let valentine;
+
+        function showValentineControls() {
+            const startBtn = document.querySelector('.btn-start');
+            const clearBtn = document.querySelector('.btn-clear');
+            const checkoutBtn = document.querySelector('.btn-checkout');
+
+            if (startBtn) startBtn.style.display = 'inline-block';
+            if (clearBtn) clearBtn.style.display = 'inline-block';
+            if (checkoutBtn) checkoutBtn.style.display = 'inline-block';
+        }
+
+        window.showValentineControls = showValentineControls;
 
         function startValentine() {
             if (valentine) {
                 clearOutput();
             }
             valentine = new ValentineSurprise();
-
+            
+            // Hide other buttons, show only upload section
+            document.querySelector('.btn-clear').style.display = 'none';
+            document.querySelector('.btn-checkout').style.display = 'none';
+            
+            // Show output and upload section
+            const output = document.getElementById('output');
+            output.style.display = 'flex';
+            document.getElementById('uploadSection').style.display = 'block';
+            
+            // Show success message like before
+            output.innerHTML = '<div style="text-align: center; font-size: 2em; color: #48dbfb; margin: 30px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">💕 YES! YOU MADE MY DAY! 💕</div>' +
+                               '<div style="text-align: center; font-size: 1.5em; color: #feca57; margin: 20px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">Get ready for the most amazing Valentine experience ever! 🎉</div>';
+        }
+        
+        function uploadAndStart() {
             const backgroundUpload = document.getElementById('backgroundUpload');
             const output = document.getElementById('output');
 
@@ -664,11 +918,20 @@
 
                 reader.onload = function(e) {
                     output.style.backgroundImage = `url(${e.target.result})`;
-                    output.innerHTML = '<div style="text-align: center; font-size: 2em; color: #48dbfb; margin: 30px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">💕 YES! YOU MADE MY DAY! 💕</div>' +
-                                       '<div style="text-align: center; font-size: 1.5em; color: #feca57; margin: 20px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">Get ready for the most amazing Valentine experience ever! 🎉</div>';
+                    output.innerHTML = '<div id="madeMyDayLine" style="text-align: center; font-size: 2em; color: #48dbfb; margin: 30px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);"> YES! YOU MADE MY DAY! </div>' +
+                                       '<div id="getReadyLine" style="text-align: center; font-size: 1.5em; color: #feca57; margin: 20px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">Get ready for the most amazing Valentine experience ever! </div>';
+                    
+                    // Hide buttons initially
+                    document.querySelector('.btn-start').style.display = 'none';
+                    document.querySelector('.btn-clear').style.display = 'none';
+                    document.querySelector('.btn-checkout').style.display = 'none';
                     
                     // Add the special message after a delay
                     setTimeout(() => {
+                        const getReady = document.getElementById('getReadyLine');
+                        if (getReady) {
+                            getReady.remove();
+                        }
                         valentine.executeLoveStory();
                     }, 2000);
                 };
@@ -678,6 +941,11 @@
                 // No image uploaded - don't show special message
                 output.innerHTML = '<div style="text-align: center; font-size: 2em; color: #48dbfb; margin: 30px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);"> YES! YOU MADE MY DAY! </div>' +
                                    '<div style="text-align: center; font-size: 1.5em; color: #feca57; margin: 20px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">Get ready for the most amazing Valentine experience ever! </div>';
+                
+                // Hide buttons initially
+                document.querySelector('.btn-start').style.display = 'none';
+                document.querySelector('.btn-clear').style.display = 'none';
+                document.querySelector('.btn-checkout').style.display = 'none';
             }
         }
 
@@ -742,6 +1010,41 @@
                         </div>
                     `;
                 }
+            }
+        }
+    function createFireworks() {
+            if (valentine) {
+                clearOutput();
+                
+                // Hide all other elements when Check Out is clicked
+                document.getElementById('uploadSection').style.display = 'none';
+                document.querySelector('.btn-start').style.display = 'none';
+                document.querySelector('.btn-clear').style.display = 'none';
+                document.querySelector('.btn-checkout').style.display = 'none';
+                
+                // Clear any background image when Check Out is clicked
+                const output = document.getElementById('output');
+                output.style.backgroundImage = 'none';
+                output.style.display = 'flex';
+                
+                // Show "My Forever Valentine" with clean animation
+                output.innerHTML = `
+                    <div style="text-align: center; font-size: 3em; color: #ff6b6b; margin: 50px 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); animation: pulse 1.5s ease-in-out infinite;">💕 My Forever Valentine 💕</div>
+                `;
+                
+                // Add CSS animations
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes pulse {
+                        0%, 100% { transform: scale(1); opacity: 1; }
+                        25% { transform: scale(1.1); opacity: 0.9; }
+                        50% { transform: scale(1.2); opacity: 1; }
+                        75% { transform: scale(1.1); opacity: 0.9; }
+                    }
+                `;
+                document.head.appendChild(style);
+                 
+                valentine.createRomanticExplosion();
             }
         }
     </script>
